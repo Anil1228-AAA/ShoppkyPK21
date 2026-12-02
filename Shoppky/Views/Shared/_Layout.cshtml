@@ -1,4 +1,17 @@
-﻿<!DOCTYPE html>
+﻿@{
+    // Initial cart badge count from the session cart (see HomeController.SaveCart).
+    var cartCount = 0;
+    var cartJson = Context.Session.GetString("ShoppingCart");
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        try
+        {
+            cartCount = System.Text.Json.JsonSerializer.Deserialize<List<Shoppky.Models.CartItem>>(cartJson)?.Sum(i => i.Quantity) ?? 0;
+        }
+        catch (System.Text.Json.JsonException) { }
+    }
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -29,7 +42,7 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Cart">
                                 <i class="bi bi-cart3"></i> Cart
-                                <span class="badge bg-danger" id="cart-badge" style="display: none;">0</span>
+                                <span class="badge bg-danger" id="cart-badge" style="display: @(cartCount > 0 ? "inline-block" : "none");">@cartCount</span>
                             </a>
                         </li>
                         <li class="nav-item">

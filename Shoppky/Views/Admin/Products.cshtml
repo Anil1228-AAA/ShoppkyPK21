@@ -64,7 +64,7 @@
                                     <br><small class="text-muted">@product.Brand</small>
                                 }
                             </td>
-                            <td>@product.Price.ToString("C")</td>
+                            <td>@product.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))</td>
                             <td>@product.Category</td>
                             <td>
                                 @if (product.InStock)

@@ -1,28 +1,8 @@
 ﻿// Shoppky E-Commerce JavaScript
 
 class ShoppingCartManager {
-    constructor() {
-        this.cartKey = 'shoppky-cart';
-        this.initializeCartBadge();
-    }
-
-    initializeCartBadge() {
-        const cartCount = this.getCartCount();
-        if (cartCount > 0) {
-            this.updateCartBadge(cartCount);
-        }
-    }
-
-    getCartCount() {
-        const cart = sessionStorage.getItem(this.cartKey);
-        if (!cart) return 0;
-        try {
-            return JSON.parse(cart).items.length;
-        } catch {
-            return 0;
-        }
-    }
-
+    // The badge's initial count is rendered server-side in _Layout.cshtml from the session cart;
+    // pages call updateCartBadge with the cartCount returned by the cart endpoints.
     updateCartBadge(count) {
         const badge = document.getElementById('cart-badge');
         if (badge) {
@@ -128,14 +108,11 @@ class ShoppingCartManager {
         });
     }
 
-    clearCart() {
-        sessionStorage.removeItem(this.cartKey);
-        this.updateCartBadge(0);
-    }
 }
 
 // Initialize cart manager globally
 const cartManager = new ShoppingCartManager();
+window.shoppkyCart = cartManager; // Cart.cshtml defines its own window.cartManager, so expose this under a distinct name
 
 // DOM Ready
 document.addEventListener('DOMContentLoaded', function () {
@@ -154,8 +131,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Utility function to format currency
-function formatCurrency(amount, currency = 'USD') {
-    return new Intl.NumberFormat('en-US', {
+function formatCurrency(amount, currency = 'INR') {
+    return new Intl.NumberFormat('en-IN', {
         style: 'currency',
         currency: currency
     }).format(amount);

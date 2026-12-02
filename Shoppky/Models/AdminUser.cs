@@ -12,6 +12,7 @@ namespace Shoppky.Models
 
         [Required(ErrorMessage = "Email is required")]
         [EmailAddress(ErrorMessage = "Invalid email address")]
+        [StringLength(256)] // bounded so SQL Server can index it (unique index below)
         public string Email { get; set; } = null!;
 
         [Required]

@@ -52,6 +52,7 @@ namespace Shoppky.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string username, string password)
         {
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
@@ -140,7 +141,7 @@ namespace Shoppky.Controllers
             if (!IsAdminLoggedIn())
                 return RedirectToAction("Login");
 
-            return View();
+            return View(new Product());
         }
 
         [HttpPost]
@@ -181,7 +182,8 @@ namespace Shoppky.Controllers
             if (product == null)
                 return NotFound();
 
-            return View(product);
+            // Add and Edit share the AddProduct view; it switches mode on Model.Id.
+            return View(nameof(AddProduct), product);
         }
 
         [HttpPost]
@@ -195,7 +197,7 @@ namespace Shoppky.Controllers
                 return BadRequest();
 
             if (!ModelState.IsValid)
-                return View(product);
+                return View(nameof(AddProduct), product);
 
             try
             {
@@ -207,6 +209,9 @@ namespace Shoppky.Controllers
                 existingProduct.Brand = product.Brand;
                 existingProduct.Description = product.Description;
                 existingProduct.Price = product.Price;
+                existingProduct.Currency = product.Currency;
+                existingProduct.Url = product.Url;
+                existingProduct.AffiliateUrl = product.AffiliateUrl;
                 existingProduct.Category = product.Category;
                 existingProduct.ImageUrl = product.ImageUrl;
                 existingProduct.Rating = product.Rating;
@@ -224,7 +229,7 @@ namespace Shoppky.Controllers
             {
                 _logger.LogError(ex, "Error updating product");
                 ModelState.AddModelError(string.Empty, "An error occurred while saving the product.");
-                return View(product);
+                return View(nameof(AddProduct), product);
             }
         }
 
@@ -281,6 +286,9 @@ namespace Shoppky.Controllers
         {
             if (!IsAdminLoggedIn())
                 return RedirectToAction("Login");
+
+            // PasswordHash is computed below, never posted by the form.
+            ModelState.Remove(nameof(AdminUser.PasswordHash));
 
             if (string.IsNullOrWhiteSpace(password))
             {

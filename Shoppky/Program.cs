@@ -42,12 +42,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-// Seed database
-//using (var scope = app.Services.CreateScope())
-//{
-//    var db = scope.ServiceProvider.GetRequiredService<ShoppkyDbContext>();
-//    db.Database.Migrate();
-//    DbSeeder.SeedAdminUser(db);
-//}
+// Apply migrations and seed the default admin + sample products
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ShoppkyDbContext>();
+    db.Database.Migrate();
+    DbSeeder.SeedAdminUser(db);
+}
 
 app.Run();

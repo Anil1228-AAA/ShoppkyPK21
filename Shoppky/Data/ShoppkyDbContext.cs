@@ -24,6 +24,10 @@ namespace Shoppky.Data
                 .Property(p => p.Price)
                 .HasColumnType("decimal(18, 2)");
 
+            modelBuilder.Entity<Product>()
+                .Property(p => p.Rating)
+                .HasColumnType("decimal(18, 2)");
+
             // Create unique index on ASIN
             modelBuilder.Entity<Product>()
                 .HasIndex(p => p.Asin)

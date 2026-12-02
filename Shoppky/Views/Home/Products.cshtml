@@ -107,7 +107,7 @@
                                     </div>
 
                                     <div class="mt-auto">
-                                        <h4 class="text-primary mb-3">$@product.Price.ToString("0.00")</h4>
+                                        <h4 class="text-primary mb-3">₹@product.Price.ToString("0.00")</h4>
                                         <a href="@Url.Action("ProductDetail", new { id = product.Id })" class="btn btn-outline-primary btn-sm w-100 mb-2">
                                             View Details
                                         </a>
@@ -187,7 +187,7 @@
                     if (data.success) {
                         // Show toast notification
                         showNotification(`${productTitle} added to cart!`, 'success');
-                        updateCartBadge();
+                        cartManager.updateCartBadge(data.cartCount);
 
                         // Add animation
                         btn.innerHTML = '<i class="bi bi-check-circle"></i> Added!';
@@ -204,12 +204,6 @@
                 });
             });
         });
-
-        function updateCartBadge() {
-            // This would typically fetch the cart count from the server
-            const badge = document.getElementById('cart-badge');
-            badge.style.display = 'inline-block';
-        }
 
         function showNotification(message, type) {
             const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
